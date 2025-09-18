@@ -20,7 +20,7 @@ export function setupLogging() {
         ],
         format: {
           level: {
-            warning: { colorizeLevel: AnsiColor.yellow },
+            warn: { colorizeLevel: AnsiColor.yellow },
             error: { colorizeLevel: AnsiColor.red },
           },
         },
