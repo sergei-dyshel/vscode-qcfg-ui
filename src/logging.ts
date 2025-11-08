@@ -14,6 +14,7 @@ export function setupLogging() {
       formatter: {
         template: [
           AnsiColor.blue("qcfg-ui"),
+          LogFormat.date,
           LogFormat.level,
           LogFormat.instance,
           LogFormat.message,
