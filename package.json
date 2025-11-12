@@ -15,9 +15,10 @@
     "ui"
   ],
   "enabledApiProposals": [
-    "quickPickSortByLabel",
     "quickDiffProvider",
-    "resolvers"
+    "quickPickSortByLabel",
+    "resolvers",
+    "tabInputMultiDiff"
   ],
   "categories": [
     "Other"
