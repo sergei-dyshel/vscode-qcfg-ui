@@ -1,0 +1,16 @@
+[task_config]
+includes = [
+  "../qcfg-js-typescript/mise.tasks.toml",
+  "../eslint-config/mise.tasks.toml",
+  "../prettier-config/mise.tasks.toml",
+  "../qcfg-js-node/mise.tasks.toml",
+  "../qcfg-js-vscode/mise.tasks.toml"
+]
+
+[tasks.update-package-json]
+wait_for = "//packages/qcfg-js-node:build-prerequisites"
+run = "qcfg-build run --if-built --delete-if-fails --vscode-mock src/update-package-json.ts"
+
+[tasks.build]
+depends = ["update-package-json"]
+run = "qcfg-build build --vscode-ext src/extension.ts"
