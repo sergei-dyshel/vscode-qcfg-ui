@@ -52,12 +52,14 @@
   "contributes": {
     "commands": [
       {
+        "category": "qcfg",
         "command": "qcfg.openRecent.newWindow",
-        "title": "qcfg: Open recent workspace (NEW window)"
+        "title": "Open recent workspace (NEW window)"
       },
       {
+        "category": "qcfg",
         "command": "qcfg.openRecent.sameWindow",
-        "title": "qcfg: Open recent workspace (SAME window)"
+        "title": "Open recent workspace (SAME window)"
       }
     ],
     "menus": {

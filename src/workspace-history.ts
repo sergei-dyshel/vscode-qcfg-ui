@@ -133,22 +133,25 @@ export async function activate(context: ExtensionContext) {
   await updateHistory();
 }
 
-class WorkspaceHistoryCommands extends Commands.Basic {
-  @Commands.Basic.command({
-    command: "qcfg.openRecent.sameWindow",
-    title: "qcfg: Open recent workspace (SAME window)",
+@Commands.Global({
+  category: "qcfg",
+  // REFACTOR: use separate command prefix to distinguish from qcfg-ws extension
+  commandPrefix: "qcfg",
+  commandSuffix: "openRecent",
+})
+// eslint-disable-next-line @typescript-eslint/no-extraneous-class
+export class WorkspaceHistoryCommands {
+  @Commands.GlobalCommand({
+    title: "Open recent workspace (SAME window)",
   })
-  openSameWindow() {
+  static sameWindow() {
     return openFromHistory(false /* newWindow */);
   }
 
-  @Commands.Basic.command({
-    command: "qcfg.openRecent.newWindow",
-    title: "qcfg: Open recent workspace (NEW window)",
+  @Commands.GlobalCommand({
+    title: "Open recent workspace (NEW window)",
   })
-  openWindow() {
+  static newWindow() {
     return openFromHistory(true /* newWindow */);
   }
 }
-
-new WorkspaceHistoryCommands();
