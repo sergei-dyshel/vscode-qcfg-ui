@@ -136,8 +136,8 @@ export async function activate(context: ExtensionContext) {
 @Commands.Global({
   category: "qcfg",
   // REFACTOR: use separate command prefix to distinguish from qcfg-ws extension
-  commandPrefix: "qcfg",
-  commandSuffix: "openRecent",
+  namePrefix: "qcfg",
+  nameInfix: "openRecent",
 })
 // eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export class WorkspaceHistoryCommands {
