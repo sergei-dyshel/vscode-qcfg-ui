@@ -1,4 +1,4 @@
 {
   "extends": "@sergei-dyshel/vscode/tsconfig.json",
-  "include": ["src/**/*.ts", "*.d.ts"]
+  "include": ["src/**/*.ts", "*.d.ts", "prettier.config.mjs"]
 }
