@@ -17,8 +17,7 @@ export async function activate(context: ExtensionContext) {
   await activeWorkspaceHistory(context);
   Commands.register();
 
-  if (!ExtensionContext.inDevelopmentMode())
-    await ExtensionUpdateChecker.register();
+  await ExtensionUpdateChecker.register({ allowInDevelopmentMode: false });
 }
 
 async function detectProposedApiAllowlist() {
