@@ -7,6 +7,7 @@ import {
   getWorkspaceRoot,
   getWorkspaceRootName,
   Message,
+  PersistentScope,
   PersistentState,
   QuickPickButtons,
   RemoteEnv,
@@ -33,6 +34,7 @@ interface HistoryEntry {
 const persistentState = new PersistentState<HistoryEntry[]>(
   "workspaceHistory.v2",
   [],
+  PersistentScope.GLOBAL,
 );
 
 const WINDOW_TITLE = "window.title";
