@@ -141,7 +141,6 @@ export async function activate(context: ExtensionContext) {
   namePrefix: "qcfg",
   nameInfix: "openRecent",
 })
-// eslint-disable-next-line @typescript-eslint/no-extraneous-class
 export class WorkspaceHistoryCommands {
   @Commands.GlobalCommand({
     title: "Open recent workspace (SAME window)",
