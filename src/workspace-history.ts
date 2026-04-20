@@ -17,6 +17,7 @@ import { listen } from "@sergei-dyshel/vscode/error-handling";
 import { BuiltinIcon } from "@sergei-dyshel/vscode/icon";
 import type { ExtensionContext } from "vscode";
 import { workspace } from "vscode";
+import { baseCommandsMetadata } from "./common";
 
 const logger = new ModuleLogger({ name: "workspace-history" });
 
@@ -136,14 +137,13 @@ export async function activate(context: ExtensionContext) {
 }
 
 @Commands.Global({
-  category: "qcfg",
-  // REFACTOR: use separate command prefix to distinguish from qcfg-ws extension
-  namePrefix: "qcfg",
+  ...baseCommandsMetadata,
   nameInfix: "openRecent",
 })
 export class WorkspaceHistoryCommands {
   @Commands.GlobalCommand({
     title: "Open recent workspace (SAME window)",
+    keybinding: "cmd+k cmd+o",
   })
   static sameWindow() {
     return openFromHistory(false /* newWindow */);
@@ -151,6 +151,7 @@ export class WorkspaceHistoryCommands {
 
   @Commands.GlobalCommand({
     title: "Open recent workspace (NEW window)",
+    keybinding: "cmd+k shift+cmd+o",
   })
   static newWindow() {
     return openFromHistory(true /* newWindow */);

@@ -1,4 +1,6 @@
 // all modules that define commands
+import "./logging";
+import "./debug";
 import "./workspace-history";
 
 import { PACKAGE_JSON_PATH } from "@sergei-dyshel/node";
