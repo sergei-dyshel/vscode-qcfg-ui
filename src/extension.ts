@@ -8,7 +8,7 @@ import { logger, setupLogging } from "./logging";
 import { activate as activeWorkspaceHistory } from "./workspace-history";
 
 export async function activate(context: ExtensionContext) {
-  setupLogging();
+  await setupLogging();
   ExtensionContext.set(context);
   await ProposedApi.detectStandard();
 
