@@ -1,8 +1,8 @@
 // @ts-check
 
 import myconfig from "@sergei-dyshel/eslint-config";
-import tseslint from "typescript-eslint";
+import { defineConfig } from "eslint/config";
 
-export default tseslint.config(...myconfig, {
-  ignores: ["vscode.proposed.*.d.ts", "prettier.config.mjs"],
+export default defineConfig({
+  extends: [myconfig],
 });

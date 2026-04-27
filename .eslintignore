@@ -1,5 +1,0 @@
-vscode.proposed.*.d.ts
-.eslintrc.js
-prettier.config.mjs
-out/*
-dist/*
