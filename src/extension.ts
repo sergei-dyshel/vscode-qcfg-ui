@@ -9,8 +9,9 @@ import "./all-modules";
 import { logger, setupLogging } from "./logging";
 
 export async function activate(context: ExtensionContext.Type) {
-  await setupLogging();
   ExtensionContext.set(context);
+
+  await setupLogging();
   await ProposedApi.detectStandard();
 
   logger.info("Extension activating");

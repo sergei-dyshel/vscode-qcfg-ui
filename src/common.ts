@@ -1,9 +1,6 @@
 import type { Commands } from "@sergei-dyshel/vscode";
 
-export const baseCommandsMetadata = {
-  namePrefix: "qcfg",
-  category: "qcfg",
-} satisfies Commands.BaseMetadata;
+export { baseCommandsMetadata } from "vscode-qcfg/interop";
 
 /**
  * Metadata to use for commands defined by `qcfg-js-vscdoe` library, to

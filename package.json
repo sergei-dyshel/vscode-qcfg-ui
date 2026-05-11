@@ -37,7 +37,8 @@
   "dependencies": {
     "@sergei-dyshel/typescript": "*",
     "@sergei-dyshel/node": "*",
-    "@sergei-dyshel/vscode": "*"
+    "@sergei-dyshel/vscode": "*",
+    "vscode-qcfg": "*"
   },
   "devDependencies": {
     "@sergei-dyshel/eslint-config": "*",
@@ -92,10 +93,20 @@
         "category": "qcfg",
         "command": "qcfg.openRecent.sameWindow",
         "title": "Open recent workspace (SAME window)"
+      },
+      {
+        "category": "qcfg",
+        "command": "qcfg.test.osNotification",
+        "title": "Test OS notification"
       }
     ],
     "menus": {
-      "commandPalette": []
+      "commandPalette": [
+        {
+          "command": "qcfg.test.osNotification",
+          "when": "false"
+        }
+      ]
     },
     "keybindings": [
       {
