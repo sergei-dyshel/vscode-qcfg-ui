@@ -7,6 +7,7 @@ import {
   getWorkspaceRoot,
   getWorkspaceRootName,
   Message,
+  Modules,
   PersistentScope,
   PersistentState,
   QuickPickButtons,
@@ -123,7 +124,7 @@ async function updateHistory() {
   await persistentState.update(history);
 }
 
-export async function activate(context: ExtensionContext) {
+async function activate(context: ExtensionContext) {
   context.subscriptions.push(
     listen(workspace.onDidChangeConfiguration, async (event) => {
       if (event.affectsConfiguration(WINDOW_TITLE)) {
@@ -157,3 +158,5 @@ export class WorkspaceHistoryCommands {
     return openFromHistory(true /* newWindow */);
   }
 }
+
+Modules.register(activate);

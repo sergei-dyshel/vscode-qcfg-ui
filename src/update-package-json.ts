@@ -1,7 +1,5 @@
 // all modules that define commands
-import "./logging";
-import "./debug";
-import "./workspace-history";
+import "./all-modules";
 
 configureLogging();
 

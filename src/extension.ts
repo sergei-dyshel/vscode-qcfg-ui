@@ -2,10 +2,11 @@ import {
   Commands,
   ExtensionContext,
   ExtensionUpdateChecker,
+  Modules,
   ProposedApi,
 } from "@sergei-dyshel/vscode";
+import "./all-modules";
 import { logger, setupLogging } from "./logging";
-import { activate as activeWorkspaceHistory } from "./workspace-history";
 
 export async function activate(context: ExtensionContext.Type) {
   await setupLogging();
@@ -13,7 +14,7 @@ export async function activate(context: ExtensionContext.Type) {
   await ProposedApi.detectStandard();
 
   logger.info("Extension activating");
-  await activeWorkspaceHistory(context);
+  await Modules.activateAll(context);
   Commands.register();
 
   await ExtensionUpdateChecker.register({ allowInDevelopmentMode: false });
