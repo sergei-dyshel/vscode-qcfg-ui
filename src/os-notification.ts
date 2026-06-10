@@ -73,8 +73,10 @@ async function showMacOsNotification<A extends string>(
   return resJson.activationType;
 }
 
-interface OsNotificationOptionsInternal
-  extends Omit<MacOsNotificationOptions, "title" | "subtitle"> {
+interface OsNotificationOptionsInternal extends Omit<
+  MacOsNotificationOptions,
+  "title" | "subtitle"
+> {
   /** Only show when not focused */
   unfocusedOnly?: boolean;
 }
