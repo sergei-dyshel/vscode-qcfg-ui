@@ -1,4 +1,4 @@
-import { MacOS } from "@sergei-dyshel/node";
+import { agentHookClearNotification, MacOS } from "@sergei-dyshel/node";
 import { asyncWait } from "@sergei-dyshel/node/async";
 import { ModuleLogger } from "@sergei-dyshel/node/logging";
 import { Modules } from "@sergei-dyshel/vscode";
@@ -8,7 +8,7 @@ import {
 } from "@sergei-dyshel/vscode/error-handling";
 import type { ExtensionContext, WindowState } from "vscode";
 import { window } from "vscode";
-import { focusWindow, getWindowId } from "vscode-qcfg/interop";
+import { focusWindow, setWindowId } from "vscode-qcfg/interop";
 
 const logger = new ModuleLogger({ name: "window-state" });
 
@@ -41,27 +41,47 @@ export function isWindowFocused() {
 function windowStateChanged(state: WindowState) {
   const msg = state.focused ? "Focused" : "Unfocused";
   logger.trace(msg);
-  if (state.focused && windowId === undefined) {
-    reportAsyncErrors(getInitialWindowId());
+  if (state.focused) {
+    // previously captured window ID may be wrong, so try to correct yourself each time
+    reportAsyncErrors(getWindowId());
+    if (windowId) {
+      reportAsyncErrors(agentHookClearNotification(windowId));
+    }
   }
 }
 
-async function getInitialWindowId() {
-  if (!window.state.focused) return;
+async function getWindowId() {
+  if (!isWindowFocused()) return;
   const newWindowId = await MacOS.getActiveWindowId();
   // if focus changed during getting window ID, its value may be unreliable
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  if (!window.state.focused) return;
+  if (!isWindowFocused()) return;
+  const changed = windowId !== newWindowId;
   windowId = newWindowId;
-  logger.info(`Current window id: ${windowId}`);
+  if (changed) {
+    logger.info(`Window id: ${windowId}`);
+    reportAsyncErrors(pushWindowId(windowId));
+  }
+}
+
+/**
+ * Send window ID to vscode-qcfg
+ */
+async function pushWindowId(id: number) {
+  await asyncWait(
+    "vscode-qcfg to register setWindowId",
+    200, // intervalMs
+    30_000, // timeoutMs
+    () => setWindowId.exists(),
+  );
+  await setWindowId.run(id);
+  logger.info(`Pushed window ID ${id} to vscode-qcfg`);
 }
 
 function activate(context: ExtensionContext) {
-  reportAsyncErrors(getInitialWindowId());
+  reportAsyncErrors(getWindowId());
 
   context.subscriptions.push(
     focusWindow.register(focusWindowImpl),
-    getWindowId.register(() => Promise.resolve(windowId)),
     listen(window.onDidChangeWindowState, windowStateChanged),
   );
 }
