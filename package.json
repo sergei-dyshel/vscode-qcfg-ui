@@ -86,6 +86,11 @@
       },
       {
         "category": "qcfg",
+        "command": "qcfg.colors.inspect",
+        "title": "Open color theme file"
+      },
+      {
+        "category": "qcfg",
         "command": "qcfg.openRecent.newWindow",
         "title": "Open recent workspace (NEW window)"
       },
