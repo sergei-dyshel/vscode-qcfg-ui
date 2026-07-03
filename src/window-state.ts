@@ -12,7 +12,14 @@ import { focusWindow, setWindowId } from "vscode-qcfg/interop";
 
 const logger = new ModuleLogger({ name: "window-state" });
 
+/**
+ * Number of consecutive identical readings after which the window ID is
+ * considered stable.
+ */
+const WINDOW_ID_CONFIDENCE_THRESHOLD = 3;
+
 let windowId: number | undefined;
+let windowIdConfidence = 0;
 
 async function focusWindowImpl() {
   if (!windowId) {
@@ -51,6 +58,7 @@ function windowStateChanged(state: WindowState) {
 }
 
 async function getWindowId() {
+  if (windowIdConfidence >= WINDOW_ID_CONFIDENCE_THRESHOLD) return;
   if (!isWindowFocused()) return;
   const newWindowId = await MacOS.getActiveWindowId();
   // if focus changed during getting window ID, its value may be unreliable
@@ -58,8 +66,16 @@ async function getWindowId() {
   const changed = windowId !== newWindowId;
   windowId = newWindowId;
   if (changed) {
+    windowIdConfidence = 1;
     logger.info(`Window id: ${windowId}`);
     reportAsyncErrors(pushWindowId(windowId));
+  } else {
+    windowIdConfidence += 1;
+    if (windowIdConfidence >= WINDOW_ID_CONFIDENCE_THRESHOLD) {
+      logger.info(
+        `Window id ${windowId} stable after ${windowIdConfidence} readings, stopping further checks`,
+      );
+    }
   }
 }
 
