@@ -18,6 +18,8 @@ For monorepo-wide instructions, see the root [AGENTS.md](../../AGENTS.md). Also 
 - `src/extension.ts` — extension entry point.
 - `src/all-modules.ts` — module registration (similar pattern to `vscode-qcfg`).
 
+See [docs/source-structure.md](docs/source-structure.md) for a per-file map of `src/`, with one-line descriptions sourced from each file's entry-point `@file`.
+
 ## Key conventions
 
 - Uses VSCode proposed APIs — see `enabledApiProposals` in `package.json`.

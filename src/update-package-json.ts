@@ -1,3 +1,7 @@
+/**
+ * @file Regenerates the `contributes` block of `package.json`.
+ */
+
 // all modules that define commands
 import "./all-modules";
 

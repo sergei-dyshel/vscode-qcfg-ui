@@ -1,3 +1,10 @@
+/**
+ * @file Window-related code.
+ *
+ *   Defines commands related to window management (some are exported to other
+ *   extensions) and adds window tracking .
+ */
+
 import { agentHookClearNotification, MacOS } from "@sergei-dyshel/node";
 import { asyncWait } from "@sergei-dyshel/node/async";
 import { ModuleLogger } from "@sergei-dyshel/node/logging";

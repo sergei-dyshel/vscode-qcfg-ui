@@ -1,3 +1,10 @@
+/**
+ * @file Persistent workspace history.
+ *
+ *   Tracks opened folders/workspaces per remote environment and exposes commands
+ *   to open them.
+ */
+
 import { ModuleLogger } from "@sergei-dyshel/node/logging";
 import { arrayRemove } from "@sergei-dyshel/typescript/array";
 import {

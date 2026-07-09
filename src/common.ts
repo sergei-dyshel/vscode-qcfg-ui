@@ -1,3 +1,7 @@
+/**
+ * @file Shared code between modules.
+ */
+
 import type { Commands } from "@sergei-dyshel/vscode";
 
 export { baseCommandsMetadata } from "vscode-qcfg/interop";

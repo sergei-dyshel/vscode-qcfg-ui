@@ -1,3 +1,7 @@
+/**
+ * @file Extension entry point.
+ */
+
 import {
   Commands,
   ExtensionContext,

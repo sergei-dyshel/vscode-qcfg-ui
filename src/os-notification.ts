@@ -1,3 +1,7 @@
+/**
+ * @file OS-level notifications on macOS.
+ */
+
 import { run } from "@sergei-dyshel/node/subprocess";
 import { Commands, getWindowTitle, Modules } from "@sergei-dyshel/vscode";
 import { reportAsyncErrors } from "@sergei-dyshel/vscode/error-handling";

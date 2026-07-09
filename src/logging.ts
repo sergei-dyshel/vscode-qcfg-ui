@@ -1,3 +1,7 @@
+/**
+ * @file Logging setup.
+ */
+
 import { RootLogger } from "@sergei-dyshel/node/logging";
 import {
   configureLogging,
