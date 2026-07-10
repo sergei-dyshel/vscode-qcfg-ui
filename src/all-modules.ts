@@ -1,10 +1,9 @@
 /**
- * @file Should be imported by both extension main and the tool that updates
- *   package.json
+ * @file Side-effect imports of every extension feature module.
  *
- *   Side-effect imports of every feature module so that their
- *   `Modules.register(activate)` calls are picked up during extension
- *   activation.
+ *   Imported by both the extension entry point and the package-json generation
+ *   tool so each module's command metadata is collected, and each
+ *   `Modules.register(activate)` hook is available during activation.
  */
 
 import "./logging";

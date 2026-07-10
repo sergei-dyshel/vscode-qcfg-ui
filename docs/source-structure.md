@@ -1,11 +1,11 @@
 # Source code structure
 
-Map of files in [../src/](../src/) grouped by area. One-line descriptions are sourced from each file's `@file` JSDoc — keep this document in sync when those change.
+Map of files in [../src/](../src/) grouped by area. One-line descriptions are the `@file` **summary line only** (never the body) — keep this document in sync when those change.
 
 ## Entry point and core
 
 - `extension.ts` — Extension entry point.
-- `all-modules.ts` — Side-effect imports of every feature module, shared between the extension main entry and the tool that updates `package.json`, so that each module's `Modules.register(activate)` call is picked up during activation.
+- `all-modules.ts` — Side-effect imports of every extension feature module.
 - `common.ts` — Shared code between modules.
 - `logging.ts` — Logging setup.
 - `debug.ts` — Debug commands and configuration.
@@ -18,4 +18,4 @@ Map of files in [../src/](../src/) grouped by area. One-line descriptions are so
 - `os-notification.ts` — OS-level notifications on macOS.
 - `language.ts` — Language-related services. Aggregates language configurations and color-theme paths from installed VSCode extensions.
 - `color-theme.ts` — Color theme related.
-- `todo-completion.ts` — Completion provider for code comments starting with the `TODO` keyword. </content> </invoke>
+- `todo-completion.ts` — Completion provider for code comments starting with the `TODO` keyword.
