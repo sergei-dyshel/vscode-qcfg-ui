@@ -4,3 +4,4 @@ node_modules
 *.vsix
 dist
 package.json.bak
+/plan-*.md
