@@ -8,7 +8,7 @@
 import { agentHookClearNotification, MacOS } from "@sergei-dyshel/node";
 import { asyncWait } from "@sergei-dyshel/node/async";
 import { ModuleLogger } from "@sergei-dyshel/node/logging";
-import { Modules } from "@sergei-dyshel/vscode";
+import { DisposableCollection, Modules } from "@sergei-dyshel/vscode";
 import {
   listen,
   reportAsyncErrors,
@@ -19,14 +19,10 @@ import { focusWindow, setWindowId } from "vscode-qcfg/interop";
 
 const logger = new ModuleLogger({ name: "window-state" });
 
-/**
- * Number of consecutive identical readings after which the window ID is
- * considered stable.
- */
-const WINDOW_ID_CONFIDENCE_THRESHOLD = 3;
-
 let windowId: number | undefined;
-let windowIdConfidence = 0;
+
+/** Incremented each time window is focused/unfocused */
+let generation = 0;
 
 async function focusWindowImpl() {
   if (!windowId) {
@@ -54,36 +50,22 @@ export function isWindowFocused() {
 
 function windowStateChanged(state: WindowState) {
   const msg = state.focused ? "Focused" : "Unfocused";
-  logger.trace(msg);
-  if (state.focused) {
-    // previously captured window ID may be wrong, so try to correct yourself each time
+  generation++;
+  logger.trace(`${msg}, gen ${generation}`);
+  if (state.focused && !windowId) {
     reportAsyncErrors(getWindowId());
-    if (windowId) {
-      reportAsyncErrors(agentHookClearNotification(windowId));
-    }
   }
 }
 
 async function getWindowId() {
-  if (windowIdConfidence >= WINDOW_ID_CONFIDENCE_THRESHOLD) return;
-  if (!isWindowFocused()) return;
+  const gen = generation;
   const newWindowId = await MacOS.getActiveWindowId();
   // if focus changed during getting window ID, its value may be unreliable
-  if (!isWindowFocused()) return;
-  const changed = windowId !== newWindowId;
+  if (!isWindowFocused() || generation !== gen) return;
   windowId = newWindowId;
-  if (changed) {
-    windowIdConfidence = 1;
-    logger.info(`Window id: ${windowId}`);
-    reportAsyncErrors(pushWindowId(windowId));
-  } else {
-    windowIdConfidence += 1;
-    if (windowIdConfidence >= WINDOW_ID_CONFIDENCE_THRESHOLD) {
-      logger.info(
-        `Window id ${windowId} stable after ${windowIdConfidence} readings, stopping further checks`,
-      );
-    }
-  }
+  logger.info(`Window id: ${windowId}`);
+  reportAsyncErrors(pushWindowId(windowId));
+  reportAsyncErrors(agentHookClearNotification(windowId));
 }
 
 /**
@@ -101,11 +83,29 @@ async function pushWindowId(id: number) {
 }
 
 function activate(context: ExtensionContext) {
-  reportAsyncErrors(getWindowId());
+  /**
+   * Vscode starts with window.state.focused === true, even if window is not
+   * focused Therefore we can not rely on it on start. Instead we we listen for
+   * various activity events as a proof that window is active. Upon first even
+   * of this type we remove all the listeners.
+   */
+  const anyActivityListeners = new DisposableCollection();
+  const callback = () => {
+    anyActivityListeners.dispose();
+    if (generation !== 0) return;
+    reportAsyncErrors(getWindowId());
+  };
+  anyActivityListeners.disposables.push(
+    listen(window.onDidChangeActiveTextEditor, callback),
+    listen(window.onDidChangeTextEditorVisibleRanges, callback),
+    listen(window.onDidChangeVisibleTextEditors, callback),
+    listen(window.onDidChangeTextEditorSelection, callback),
+  );
 
   context.subscriptions.push(
     focusWindow.register(focusWindowImpl),
     listen(window.onDidChangeWindowState, windowStateChanged),
+    anyActivityListeners,
   );
 }
 
