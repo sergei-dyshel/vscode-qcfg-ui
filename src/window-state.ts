@@ -24,19 +24,21 @@ let windowId: number | undefined;
 /** Incremented each time window is focused/unfocused */
 let generation = 0;
 
+const anyActivityListeners = new DisposableCollection();
+
 async function focusWindowImpl() {
   if (!windowId) {
     logger.warn("Window ID not set yet, can not focus");
     return;
   }
   logger.info("Focusing current window");
-  await MacOS.focusWindow(windowId);
+  await MacOS.AltTab.focusWindow(windowId);
   reportAsyncErrors(
     asyncWait(
       `window ${windowId} to be focused`,
       100, // intervalMs
       3000, // timeoutMs
-      async () => windowId === (await MacOS.getActiveWindowId()),
+      async () => windowId === (await MacOS.AltTab.getActiveWindowId()),
     ),
   );
 }
@@ -49,6 +51,12 @@ export function isWindowFocused() {
 }
 
 function windowStateChanged(state: WindowState) {
+  if (generation === 0 && anyActivityListeners.disposables.length > 0) {
+    logger.info(
+      "First window state change fired before any user activity was recorded",
+    );
+  }
+  anyActivityListeners.dispose();
   const msg = state.focused ? "Focused" : "Unfocused";
   generation++;
   logger.trace(`${msg}, gen ${generation}`);
@@ -58,12 +66,15 @@ function windowStateChanged(state: WindowState) {
 }
 
 async function getWindowId() {
+  if (!isWindowFocused()) return;
   const gen = generation;
-  const newWindowId = await MacOS.getActiveWindowId();
+  const activeWin = await MacOS.AltTab.getActiveWindow();
   // if focus changed during getting window ID, its value may be unreliable
   if (!isWindowFocused() || generation !== gen) return;
-  windowId = newWindowId;
-  logger.info(`Window id: ${windowId}`);
+  windowId = activeWin.id;
+  logger.info(
+    `Window id: ${windowId}, app: ${activeWin.appName}, title: ${activeWin.title}`,
+  );
   reportAsyncErrors(pushWindowId(windowId));
   reportAsyncErrors(agentHookClearNotification(windowId));
 }
@@ -84,22 +95,33 @@ async function pushWindowId(id: number) {
 
 function activate(context: ExtensionContext) {
   /**
-   * Vscode starts with window.state.focused === true, even if window is not
-   * focused Therefore we can not rely on it on start. Instead we we listen for
-   * various activity events as a proof that window is active. Upon first even
-   * of this type we remove all the listeners.
+   * Vscode starts with `window.state.focused === true`, even if the window is
+   * not focused. To detect real activity we listen for various editor events;
+   * the first one fires the callback that disposes them all.
    */
-  const anyActivityListeners = new DisposableCollection();
-  const callback = () => {
+  const callback = (eventName: string) => {
+    if (generation === 0) {
+      logger.info(
+        `First user activity recorded before windowStateChanged event fired (via ${eventName})`,
+      );
+    }
     anyActivityListeners.dispose();
     if (generation !== 0) return;
     reportAsyncErrors(getWindowId());
   };
   anyActivityListeners.disposables.push(
-    listen(window.onDidChangeActiveTextEditor, callback),
-    listen(window.onDidChangeTextEditorVisibleRanges, callback),
-    listen(window.onDidChangeVisibleTextEditors, callback),
-    listen(window.onDidChangeTextEditorSelection, callback),
+    listen(window.onDidChangeActiveTextEditor, () =>
+      callback("onDidChangeActiveTextEditor"),
+    ),
+    // listen(window.onDidChangeTextEditorVisibleRanges, () =>
+    //   callback("onDidChangeTextEditorVisibleRanges"),
+    // ),
+    listen(window.onDidChangeVisibleTextEditors, () =>
+      callback("onDidChangeVisibleTextEditors"),
+    ),
+    listen(window.onDidChangeTextEditorSelection, () =>
+      callback("onDidChangeTextEditorSelection"),
+    ),
   );
 
   context.subscriptions.push(
