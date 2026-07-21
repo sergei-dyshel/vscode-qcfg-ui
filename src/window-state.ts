@@ -60,8 +60,12 @@ function windowStateChanged(state: WindowState) {
   const msg = state.focused ? "Focused" : "Unfocused";
   generation++;
   logger.trace(`${msg}, gen ${generation}`);
-  if (state.focused && !windowId) {
-    reportAsyncErrors(getWindowId());
+  if (state.focused) {
+    if (windowId) {
+      reportAsyncErrors(agentHookClearNotification(windowId));
+    } else {
+      reportAsyncErrors(getWindowId());
+    }
   }
 }
 
