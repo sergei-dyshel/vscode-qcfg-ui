@@ -14,7 +14,7 @@ For monorepo-wide instructions, see the root [AGENTS.md](../../AGENTS.md). Also 
 
 ## Source layout
 
-- `src/` — all source code. Flat structure with feature files (`os-notification.ts`, `window-state.ts`, `workspace-history.ts`, etc.).
+- `src/` — all source code. Flat structure with one file per feature (e.g. `window-state.ts`).
 - `src/extension.ts` — extension entry point.
 - `src/all-modules.ts` — module registration (similar pattern to `vscode-qcfg`).
 

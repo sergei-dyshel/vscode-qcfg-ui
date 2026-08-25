@@ -4,8 +4,6 @@ See [docs/commit-message.md](../../../docs/commit-message.md) for shared rules (
 
 ## Scopes for this package
 
-Use the **feature module name** as scope:
-
-`os-notification`, `window-state`, `workspace-history`
+Use the **feature module name** as scope (e.g. `window-state`).
 
 Scopes are rarely needed in this small package — most changes are clear without one.

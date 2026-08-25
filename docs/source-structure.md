@@ -13,9 +13,9 @@ Map of files in [../src/](../src/) grouped by area. One-line descriptions are th
 
 ## Feature modules
 
-- `workspace-history.ts` — Persistent workspace history. Tracks opened folders/workspaces per remote environment and exposes commands to open them.
-- `window-state.ts` — Window-related code. Defines commands related to window management (some exported to other extensions) and adds window tracking.
+- `workspace-history.ts` — Persistent workspace history.
+- `window-state.ts` — Window-related code.
 - `os-notification.ts` — OS-level notifications on macOS.
-- `language.ts` — Language-related services. Aggregates language configurations and color-theme paths from installed VSCode extensions.
+- `language.ts` — Language-related services.
 - `color-theme.ts` — Color theme related.
-- `todo-completion.ts` — Completion provider for code comments starting with the `TODO` keyword.
+- `todo-completion.ts` — Completion provider for code comments starting with TODO keyword.

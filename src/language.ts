@@ -1,8 +1,8 @@
 /**
- * @file Language-related services
+ * @file Language-related services.
  *
- *   Aggregates anguage configurations and color-theme paths from installed VSCode
- *   extensions.
+ *   Aggregates language configurations and color-theme paths from installed
+ *   VSCode extensions.
  */
 
 import { exists, readJsonc } from "@sergei-dyshel/node/filesystem";
