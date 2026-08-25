@@ -8,6 +8,7 @@
 import { ModuleLogger } from "@sergei-dyshel/node/logging";
 import { arrayRemove } from "@sergei-dyshel/typescript/array";
 import {
+  BuiltinCommand,
   Commands,
   GenericQuickPick,
   getWindowTitle,
@@ -20,7 +21,6 @@ import {
   QuickPickButtons,
   RemoteEnv,
 } from "@sergei-dyshel/vscode";
-import { openFolder } from "@sergei-dyshel/vscode/builtin-commands";
 import { listen } from "@sergei-dyshel/vscode/error-handling";
 import { BuiltinIcon } from "@sergei-dyshel/vscode/icon";
 import type { ExtensionContext } from "vscode";
@@ -113,8 +113,11 @@ async function openFromHistory(newWindow: boolean) {
   if (entry) {
     const remote = entry.remote;
     await (remote
-      ? openFolder(RemoteEnv.toRemoteUri(entry.root, remote), newWindow)
-      : openFolder(entry.root, {
+      ? BuiltinCommand.openFolder(
+          RemoteEnv.toRemoteUri(entry.root, remote),
+          newWindow,
+        )
+      : BuiltinCommand.openFolder(entry.root, {
           forceNewWindow: newWindow,
           forceLocalWindow: true,
         }));
