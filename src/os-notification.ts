@@ -2,7 +2,7 @@
  * @file OS-level notifications on macOS.
  */
 
-import { run } from "@sergei-dyshel/node/subprocess";
+import { Subprocess } from "@sergei-dyshel/node";
 import { Commands, getWindowTitle, Modules } from "@sergei-dyshel/vscode";
 import { reportAsyncErrors } from "@sergei-dyshel/vscode/error-handling";
 import type { ExtensionContext } from "vscode";
@@ -65,7 +65,11 @@ async function showMacOsNotification<A extends string>(
   ];
   if (options?.title) cmd.push("-title", options.title);
   if (options?.subtitle) cmd.push("-subtitle", options.subtitle);
-  const res = await run(cmd, { stdout: "pipe", stderr: "pipe", check: true });
+  const res = await Subprocess.run(cmd, {
+    stdout: "pipe",
+    stderr: "pipe",
+    check: true,
+  });
   const resJson = JSON.parse(res.stdout!) as {
     activationType: MacOsNotificationAction | "actionClicked";
     activationValue?: string;
