@@ -14,7 +14,7 @@ import {
   reportAsyncErrors,
 } from "@sergei-dyshel/vscode/error-handling";
 import type { ExtensionContext, WindowState } from "vscode";
-import { window } from "vscode";
+import { window, workspace } from "vscode";
 import { focusWindow, setWindowId } from "vscode-qcfg/interop";
 
 const logger = new ModuleLogger({ name: "window-state" });
@@ -61,9 +61,12 @@ function windowStateChanged(state: WindowState) {
   generation++;
   logger.trace(`${msg}, gen ${generation}`);
   if (state.focused) {
-    if (windowId) {
-      reportAsyncErrors(agentHookClearNotification(windowId));
-    } else {
+    // Dismiss any pending agent-hook notification for this window. The notification group is keyed
+    // by the first workspace folder, matching the key `agent-hook` derives from the vscode instance
+    // it resolves for the agent's cwd.
+    const folder = workspace.workspaceFolders?.[0]?.uri.fsPath;
+    if (folder) reportAsyncErrors(agentHookClearNotification(folder));
+    if (!windowId) {
       reportAsyncErrors(getWindowId());
     }
   }
@@ -80,7 +83,6 @@ async function getWindowId() {
     `Window id: ${windowId}, app: ${activeWin.appName}, title: ${activeWin.title}`,
   );
   reportAsyncErrors(pushWindowId(windowId));
-  reportAsyncErrors(agentHookClearNotification(windowId));
 }
 
 /**
