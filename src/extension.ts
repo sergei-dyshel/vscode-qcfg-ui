@@ -10,8 +10,11 @@ import {
   ProposedApi,
 } from "@sergei-dyshel/vscode";
 import "./all-modules";
+import { installSourceMapSupport } from "@sergei-dyshel/node/callsites";
 import { sortObjectKeys } from "@sergei-dyshel/typescript/object";
 import { logger, setupLogging } from "./logging";
+
+installSourceMapSupport();
 
 export async function activate(context: ExtensionContext.Type) {
   ExtensionContext.set(context);
