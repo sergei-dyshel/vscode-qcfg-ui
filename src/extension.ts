@@ -9,6 +9,7 @@ import {
   Modules,
   ProposedApi,
 } from "@sergei-dyshel/vscode";
+import { reportAsyncErrors } from "@sergei-dyshel/vscode/error-handling";
 import "./all-modules";
 import { installSourceMapSupport } from "@sergei-dyshel/node/callsites";
 import { sortObjectKeys } from "@sergei-dyshel/typescript/object";
@@ -28,7 +29,10 @@ export async function activate(context: ExtensionContext.Type) {
   await Modules.activateAll(context);
   Commands.register();
 
-  await ExtensionUpdateChecker.register({ allowInDevelopmentMode: false });
+  // run async to save on activation time
+  reportAsyncErrors(
+    ExtensionUpdateChecker.register({ allowInDevelopmentMode: false }),
+  );
 }
 
 export function deactivate() {
