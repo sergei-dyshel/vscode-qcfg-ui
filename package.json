@@ -18,7 +18,8 @@
     "quickDiffProvider",
     "quickPickSortByLabel",
     "resolvers",
-    "tabInputMultiDiff"
+    "tabInputMultiDiff",
+    "treeViewReveal"
   ],
   "categories": [
     "Other"
