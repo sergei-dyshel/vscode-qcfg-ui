@@ -82,11 +82,13 @@ namespace TodoCompletion {
     const comment = langCfg.comments;
     if (!comment) return;
     if (comment.lineComment) {
+      // a language configuration may give the token as is or inside a rule object
+      const token =
+        typeof comment.lineComment === "string"
+          ? comment.lineComment
+          : comment.lineComment.comment;
       items.push(
-        createItem(
-          `${comment.lineComment} ${category}:`,
-          `${comment.lineComment} ${category}: $0`,
-        ),
+        createItem(`${token} ${category}:`, `${token} ${category}: $0`),
       );
       return;
     }

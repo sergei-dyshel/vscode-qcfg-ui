@@ -45,8 +45,8 @@
     "@sergei-dyshel/eslint-config": "*",
     "@sergei-dyshel/markdownlint-config": "*",
     "@sergei-dyshel/prettier-config": "*",
-    "@types/node": "^22.19.11",
-    "@types/vscode": "^1.105.0",
+    "@types/node": "^24.19.2",
+    "@types/vscode": "^1.146.0",
     "@vscode/dts": "^0.4.1"
   },
   "contributes": {
