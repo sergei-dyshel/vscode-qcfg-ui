@@ -5,7 +5,6 @@
 import { Modules } from "@sergei-dyshel/vscode";
 import { listen } from "@sergei-dyshel/vscode/error-handling";
 import { abbrevMatch } from "@sergei-dyshel/typescript/string";
-// eslint-disable-next-line import/named
 import { configuration } from "vscode-qcfg";
 import type {
   CancellationToken,
