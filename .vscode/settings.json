@@ -19,7 +19,8 @@
   },
   "editor.formatOnSave": true,
   "npm.scriptRunner": "npm",
-  "typescript.tsdk": "node_modules/typescript/lib",
+  "js/ts.experimental.useTsgo": true,
+  "js/ts.tsdk.path": "node_modules/@typescript/native",
   "task.allowAutomaticTasks": "on",
   "window.autoDetectColorScheme": true
 }
