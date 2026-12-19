@@ -60,15 +60,14 @@ function windowStateChanged(state: WindowState) {
   const msg = state.focused ? "Focused" : "Unfocused";
   generation++;
   logger.trace(`${msg}, gen ${generation}`);
-  if (state.focused) {
-    // Dismiss any pending agent-hook notification for this window. The notification group is keyed
-    // by the first workspace folder, matching the key `agent-hook` derives from the vscode instance
-    // it resolves for the agent's cwd.
-    const folder = workspace.workspaceFolders?.[0]?.uri.fsPath;
-    if (folder) reportAsyncErrors(agentHookClearNotification(folder));
-    if (!windowId) {
-      reportAsyncErrors(getWindowId());
-    }
+  if (!state.focused) return;
+  // Dismiss any pending agent-hook notification for this window. The notification group is keyed
+  // by the first workspace folder, matching the key `agent-hook` derives from the vscode instance
+  // it resolves for the agent's cwd.
+  const folder = workspace.workspaceFolders?.[0]?.uri.fsPath;
+  if (folder) reportAsyncErrors(agentHookClearNotification(folder));
+  if (!windowId) {
+    reportAsyncErrors(getWindowId());
   }
 }
 
@@ -77,7 +76,7 @@ async function getWindowId() {
   const gen = generation;
   const activeWin = await MacOS.AltTab.getActiveWindow();
   // if focus changed during getting window ID, its value may be unreliable
-  if (!isWindowFocused() || generation !== gen) return;
+  if (generation !== gen || !isWindowFocused()) return;
   windowId = activeWin.id;
   logger.info(
     `Window id: ${windowId}, app: ${activeWin.appName}, title: ${activeWin.title}`,

@@ -99,7 +99,7 @@ async function openFromHistory(newWindow: boolean) {
   qp.items = filteredHistory;
 
   const entry = await qp.select();
-  if (removedItems.length !== 0) {
+  if (removedItems.length > 0) {
     const ok = await Message.askModal(
       "warn",
       `Do you really want to remove ${removedItems.length} items from history}`,
@@ -110,18 +110,17 @@ async function openFromHistory(newWindow: boolean) {
     }
   }
 
-  if (entry) {
-    const remote = entry.remote;
-    await (remote
-      ? BuiltinCommand.openFolder(
-          RemoteEnv.toRemoteUri(entry.root, remote),
-          newWindow,
-        )
-      : BuiltinCommand.openFolder(entry.root, {
-          forceNewWindow: newWindow,
-          forceLocalWindow: true,
-        }));
-  }
+  if (!entry) return;
+  const remote = entry.remote;
+  await (remote
+    ? BuiltinCommand.openFolder(
+        RemoteEnv.toRemoteUri(entry.root, remote),
+        newWindow,
+      )
+    : BuiltinCommand.openFolder(entry.root, {
+        forceNewWindow: newWindow,
+        forceLocalWindow: true,
+      }));
 }
 
 async function updateHistory() {
@@ -137,10 +136,9 @@ async function updateHistory() {
 async function activate(context: ExtensionContext) {
   context.subscriptions.push(
     listen(workspace.onDidChangeConfiguration, async (event) => {
-      if (event.affectsConfiguration(WINDOW_TITLE)) {
-        logger.info("Window title updated");
-        await updateHistory();
-      }
+      if (!event.affectsConfiguration(WINDOW_TITLE)) return;
+      logger.info("Window title updated");
+      await updateHistory();
     }),
   );
 

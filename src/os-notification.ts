@@ -61,7 +61,7 @@ async function showMacOsNotification<A extends string>(
     "-message",
     message,
     "-timeout",
-    (options?.timeoutSec ?? DEFAULT_TIMEOUT_SEC).toString(),
+    String(options?.timeoutSec ?? DEFAULT_TIMEOUT_SEC),
   ];
   if (options?.title) cmd.push("-title", options.title);
   if (options?.subtitle) cmd.push("-subtitle", options.subtitle);

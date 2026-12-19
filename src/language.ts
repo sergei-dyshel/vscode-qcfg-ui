@@ -59,7 +59,6 @@ async function fetchLangConfigs() {
       );
     }
     for (const langData of json.contributes.languages ?? []) {
-      const langId: string = langData.id;
       if (!langData.configuration) {
         continue;
       }
@@ -70,6 +69,7 @@ async function fetchLangConfigs() {
       }
       const langConfig =
         await readJsonc<vscode.LanguageConfiguration>(langFilePath);
+      const langId: string = langData.id;
       logger.debug(`Loaded language config for ${langId} from ${langFilePath}`);
       langConfigs[langId] = langConfig;
     }

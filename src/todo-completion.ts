@@ -91,15 +91,14 @@ namespace TodoCompletion {
       );
       return;
     }
-    if (comment.blockComment) {
-      const [start, end] = comment.blockComment;
-      items.push(
-        createItem(
-          `${start} ${category}: ${end}`,
-          `${start} ${category}: $0 ${end}`,
-        ),
-      );
-    }
+    if (!comment.blockComment) return;
+    const [start, end] = comment.blockComment;
+    items.push(
+      createItem(
+        `${start} ${category}: ${end}`,
+        `${start} ${category}: $0 ${end}`,
+      ),
+    );
   }
 
   export const provider: CompletionItemProvider = {
