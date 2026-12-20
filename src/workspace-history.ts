@@ -72,7 +72,8 @@ function getCurrentEntry(): HistoryEntry | undefined {
 }
 
 async function openFromHistory(newWindow: boolean) {
-  const history = persistentState.get();
+  // a copy, so that a removal the user declines leaves the stored history as is
+  const history = [...persistentState.get()];
   const removedItems: HistoryEntry[] = [];
   const filteredHistory = filterOutEntry(history, getCurrentEntry());
 
