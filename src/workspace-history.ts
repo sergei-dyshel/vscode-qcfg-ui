@@ -71,6 +71,9 @@ function getCurrentEntry(): HistoryEntry | undefined {
   };
 }
 
+/**
+ * Open a folder or workspace from the history in the same or a new window.
+ */
 async function openFromHistory(newWindow: boolean) {
   // a copy, so that a removal the user declines leaves the stored history as is
   const history = [...persistentState.get()];

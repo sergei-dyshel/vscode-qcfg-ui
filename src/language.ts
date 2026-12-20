@@ -41,6 +41,9 @@ export const onLangConfigsReady: vscode.Event<void> = readyEmitter.event;
 const langConfigs: Record<string, vscode.LanguageConfiguration | undefined> =
   {};
 
+/**
+ * Load the language configs and color theme files of installed extensions.
+ */
 async function fetchLangConfigs() {
   for (const ext of vscode.extensions.all) {
     const json = ext.packageJSON as ExtensionPackageJson.Manifest;
