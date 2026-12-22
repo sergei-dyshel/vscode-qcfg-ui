@@ -1,8 +1,7 @@
 /**
  * @file Window-related code.
  *
- *   Defines commands related to window management (some are exported to other
- *   extensions) and adds window tracking .
+ *   Tracks whether the window is focused and sends the window ID to vscode-qcfg.
  */
 
 import { agentHookClearNotification, MacOS } from "@sergei-dyshel/node";
@@ -15,7 +14,7 @@ import {
 } from "@sergei-dyshel/vscode/error-handling";
 import type { ExtensionContext, WindowState } from "vscode";
 import { window, workspace } from "vscode";
-import { focusWindow, setWindowId } from "vscode-qcfg/interop";
+import { setWindowId } from "vscode-qcfg/interop";
 
 const logger = new ModuleLogger({ name: "window-state" });
 
@@ -25,23 +24,6 @@ let windowId: number | undefined;
 let generation = 0;
 
 const anyActivityListeners = new DisposableCollection();
-
-async function focusWindowImpl() {
-  if (!windowId) {
-    logger.warn("Window ID not set yet, can not focus");
-    return;
-  }
-  logger.info("Focusing current window");
-  await MacOS.AltTab.focusWindow(windowId);
-  reportAsyncErrors(
-    asyncWait(
-      `window ${windowId} to be focused`,
-      100, // intervalMs
-      3000, // timeoutMs
-      async () => windowId === (await MacOS.AltTab.getActiveWindowId()),
-    ),
-  );
-}
 
 /**
  * Whether current window is focused
@@ -130,7 +112,6 @@ function activate(context: ExtensionContext) {
   );
 
   context.subscriptions.push(
-    focusWindow.register(focusWindowImpl),
     listen(window.onDidChangeWindowState, windowStateChanged),
     anyActivityListeners,
   );

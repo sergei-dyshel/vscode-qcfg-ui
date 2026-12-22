@@ -3,11 +3,16 @@
  */
 
 import { Subprocess } from "@sergei-dyshel/node";
-import { Commands, getWindowTitle, Modules } from "@sergei-dyshel/vscode";
+import {
+  BuiltinCommand,
+  Commands,
+  getWindowTitle,
+  Modules,
+} from "@sergei-dyshel/vscode";
 import { reportAsyncErrors } from "@sergei-dyshel/vscode/error-handling";
 import type { ExtensionContext } from "vscode";
 import { baseCommandsMetadata } from "./common";
-import { focusWindow, showOsNotification } from "vscode-qcfg/interop";
+import { showOsNotification } from "vscode-qcfg/interop";
 import { isWindowFocused } from "./window-state";
 
 const DEFAULT_TIMEOUT_SEC = 5;
@@ -114,7 +119,7 @@ async function showOsNotificationAsync(
     action === MacOsNotificationAction.CONTENTS_CLICKED ||
     action === MacOsNotificationAction.SHOW_CLICKED
   ) {
-    await focusWindow.run();
+    await BuiltinCommand.focusWindow();
   }
 }
 
